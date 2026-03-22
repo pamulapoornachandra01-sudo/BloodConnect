@@ -1,0 +1,12 @@
+Flutter code is asking for columns that don't exist in your Supabase users table.
+Where to look: Find your user model file — something like user_model.dart or user.dart. It'll have a fromJson or fromMap method listing every column it expects.
+What to fix: Run this SQL to add every likely missing column at once:
+sqlALTER TABLE public.users 
+ADD COLUMN IF NOT EXISTS is_banned BOOLEAN DEFAULT false,
+ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW(),
+ADD COLUMN IF NOT EXISTS phone TEXT,
+ADD COLUMN IF NOT EXISTS avatar_url TEXT,
+ADD COLUMN IF NOT EXISTS location TEXT,
+ADD COLUMN IF NOT EXISTS age INTEGER,
+ADD COLUMN IF NOT EXISTS last_donation_date TIMESTAMPTZ;
+Then restart the app. If another missing column pops up, find your user_model.dart and paste it here — I'll fix everything in one go.
